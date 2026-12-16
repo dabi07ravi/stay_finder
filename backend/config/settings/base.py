@@ -48,6 +48,11 @@ INSTALLED_APPS = [
 
     # Local applications
     "apps.accounts.apps.AccountsConfig",
+    "apps.properties.apps.PropertiesConfig",
+    "apps.bookings.apps.BookingsConfig",
+    "apps.payments.apps.PaymentsConfig",
+    "apps.reviews.apps.ReviewsConfig",
+    "apps.notifications.apps.NotificationsConfig",
 ]
 
 # --------------------------------------------------
