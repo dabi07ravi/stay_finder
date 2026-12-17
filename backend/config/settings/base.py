@@ -48,11 +48,11 @@ INSTALLED_APPS = [
 
     # Local applications
     "apps.accounts.apps.AccountsConfig",
-    "apps.properties.apps.PropertiesConfig",
-    "apps.bookings.apps.BookingsConfig",
-    "apps.payments.apps.PaymentsConfig",
-    "apps.reviews.apps.ReviewsConfig",
-    "apps.notifications.apps.NotificationsConfig",
+    # "apps.properties.apps.PropertiesConfig",
+    # "apps.bookings.apps.BookingsConfig",
+    # "apps.payments.apps.PaymentsConfig",
+    # "apps.reviews.apps.ReviewsConfig",
+    # "apps.notifications.apps.NotificationsConfig",
 ]
 
 # --------------------------------------------------
@@ -197,3 +197,8 @@ CORS_ALLOWED_ORIGINS = env.list(
 # --------------------------------------------------
 
 REDIS_URL = env("REDIS_URL", default="redis://localhost:6379/0")
+
+
+REST_FRAMEWORK = {
+    "EXCEPTION_HANDLER": "common.exceptions.handlers.custom_exception_handler",
+}
