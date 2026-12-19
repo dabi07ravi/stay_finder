@@ -28,3 +28,7 @@ dist/
 # IDE
 .vscode/
 .idea/
+
+
+# logs
+backend/logs/

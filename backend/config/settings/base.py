@@ -202,3 +202,41 @@ REDIS_URL = env("REDIS_URL", default="redis://localhost:6379/0")
 REST_FRAMEWORK = {
     "EXCEPTION_HANDLER": "common.exceptions.handlers.custom_exception_handler",
 }
+
+
+LOGGING = {
+    "version": 1,
+
+    "disable_existing_loggers": False,
+
+    "formatters": {
+        "standard": {
+            "format": (
+                "{levelname} {asctime} "
+                "{name} {message}"
+            ),
+            "style": "{",
+        },
+    },
+
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "standard",
+        },
+
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": BASE_DIR / "logs" / "application.log",
+            "formatter": "standard",
+        },
+    },
+
+    "loggers": {
+        "stayfinder": {
+            "handlers": ["console", "file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}
