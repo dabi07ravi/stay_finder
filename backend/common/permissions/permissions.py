@@ -27,6 +27,8 @@ class IsHost(BasePermission):
         )
 
 
+
+
 class IsAdmin(BasePermission):
 
     message = "Only administrators can access this resource."

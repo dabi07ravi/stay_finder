@@ -5,6 +5,9 @@ from rest_framework import serializers
 from django.contrib.auth import authenticate
 from rest_framework.exceptions import AuthenticationFailed
 
+from rest_framework_simplejwt.tokens import RefreshToken
+from rest_framework_simplejwt.exceptions import TokenError
+
 
 
 User = get_user_model()
@@ -70,6 +73,7 @@ class RegisterSerializer(serializers.ModelSerializer):
 
 class LoginSerializer(serializers.Serializer):
 
+
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True)
 
@@ -97,3 +101,23 @@ class LoginSerializer(serializers.Serializer):
         attrs["user"] = user
 
         return attrs
+
+
+
+class LogoutSerializer(serializers.Serializer):
+
+    refresh = serializers.CharField()
+
+    def save(self, **kwargs):
+
+        try:
+            refresh_token = RefreshToken(
+                self.validated_data["refresh"]
+            )
+
+            refresh_token.blacklist()
+
+        except TokenError:
+            raise serializers.ValidationError({
+                "refresh": "Invalid or expired refresh token."
+            })

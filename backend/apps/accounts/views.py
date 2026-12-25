@@ -1,12 +1,12 @@
 
 from rest_framework.views import APIView
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework import status
 
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from common.responses import success_response
-from .serializers import RegisterSerializer, LoginSerializer
+from .serializers import RegisterSerializer, LoginSerializer, LogoutSerializer
 
 
 
@@ -83,3 +83,22 @@ class LoginView(APIView):
             data=data,
             message="Login successful."
         )
+
+class LogoutView(APIView):
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request):
+
+        serializer = LogoutSerializer(data=request.data)
+
+        serializer.is_valid(raise_exception=True)
+
+        serializer.save()
+
+        return success_response(
+            message="Logout successful.",
+            data=None,
+            status_code=status.HTTP_200_OK
+        )
+
